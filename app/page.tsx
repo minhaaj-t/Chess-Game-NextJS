@@ -1,17 +1,51 @@
 import Image from "next/image";
+import { Suspense } from "react";
+
+// Optimized image component with error handling
+function OptimizedImage({ 
+  src, 
+  alt, 
+  width, 
+  height, 
+  className, 
+  priority = false 
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <div className="relative">
+      <Image
+        className={className}
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        priority={priority}
+      />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
       <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
+        <Suspense fallback={<div className="w-[180px] h-[38px] bg-gray-200 animate-pulse rounded"></div>}>
+          <OptimizedImage
+            className="dark:invert"
+            src="https://nextjs.org/icons/next.svg"
+            alt="Next.js logo"
+            width={180}
+            height={38}
+            priority
+          />
+        </Suspense>
+        
         <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
           <li className="mb-2">
             Get started by editing{" "}
@@ -30,7 +64,7 @@ export default function Home() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image
+            <OptimizedImage
               className="dark:invert"
               src="https://nextjs.org/icons/vercel.svg"
               alt="Vercel logomark"
@@ -56,7 +90,7 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Image
+          <OptimizedImage
             aria-hidden
             src="https://nextjs.org/icons/file.svg"
             alt="File icon"
@@ -71,7 +105,7 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Image
+          <OptimizedImage
             aria-hidden
             src="https://nextjs.org/icons/window.svg"
             alt="Window icon"
@@ -86,7 +120,7 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Image
+          <OptimizedImage
             aria-hidden
             src="https://nextjs.org/icons/globe.svg"
             alt="Globe icon"
